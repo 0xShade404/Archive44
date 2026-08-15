@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Woodlabs-xyz — Meme Launchpad &amp; Cult PvP</title>
+<meta name="description" content="Woodlabs-xyz — the underground ETH meme launchpad, social forum, and competitive Cult PvP GameFi platform." />
+<meta name="theme-color" content="#08090a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐺</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ TOASTS ============ -->
+<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ TOP NAV ============ -->
+<header class="topnav" id="topnav">
+  <div class="topnav-inner">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a href="#home" class="brand" data-nav="home" aria-label="Woodlabs-xyz home">
+      <span class="brand-mark">W</span>
+      <span class="brand-word">Woodlabs<span class="brand-dot">-xyz</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="#home" data-nav="home">Launchpad</a>
+      <a href="#explore" data-nav="explore">Explore</a>
+      <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
+      <a href="#cult" data-nav="cult">Cult / PvP</a>
+      <a href="#forum" data-nav="forum">Forum</a>
+      <a href="#profile" data-nav="profile">Profile</a>
+    </nav>
+
+    <div class="topnav-actions">
+      <button class="icon-btn search-btn" id="searchBtn" aria-label="Search Woodlabs-xyz">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="btn btn-wallet" id="connectWalletBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg>
+        <span class="wallet-label">Connect Wallet</span>
+      </button>
+      <button class="avatar-btn" id="avatarBtn" data-nav="profile" aria-label="Open profile">
+        <img src="https://api.dicebear.com/7.x/shapes/svg?seed=woodlabs-you&backgroundColor=0a0a0c" alt="" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE SEARCH SHEET ============ -->
+<div class="sheet-backdrop" id="searchBackdrop" hidden></div>
+<div class="search-sheet" id="searchSheet" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="sheet-handle"></div>
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input type="search" placeholder="Search tokens, cults, users, posts…" id="searchInput" autocomplete="off" />
+    <button class="sheet-close" id="searchCloseBtn" aria-label="Close search">Cancel</button>
+  </div>
+  <div class="search-suggest">
+    <span class="eyebrow">Trending</span>
+    <div class="chip-row" id="searchTrending"></div>
+  </div>
+</div>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="sheet-backdrop" id="drawerBackdrop" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Mobile menu" hidden>
+  <div class="drawer-head">
+    <span class="brand-word">Woodlabs<span class="brand-dot">-xyz</span></span>
+    <button class="sheet-close" id="drawerCloseBtn" aria-label="Close menu">✕</button>
+  </div>
+  <a href="#home" data-nav="home" class="drawer-link">Launchpad</a>
+  <a href="#explore" data-nav="explore" class="drawer-link">Explore</a>
+  <a href="#leaderboard" data-nav="leaderboard" class="drawer-link">Leaderboard</a>
+  <a href="#cult" data-nav="cult" class="drawer-link">Cult / PvP</a>
+  <a href="#forum" data-nav="forum" class="drawer-link">Forum</a>
+  <a href="#profile" data-nav="profile" class="drawer-link">Profile</a>
+  <div class="drawer-divider"></div>
+  <button class="btn btn-wallet full" id="drawerWalletBtn">Connect Wallet</button>
+  <p class="drawer-foot">Woodlabs-xyz · underground since block one</p>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<main id="main">
+
+  <!-- ---------- HOME ---------- -->
+  <section class="view" data-view="home" id="home">
+
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow eyebrow-gold">ETH MEME LAUNCHPAD · SOCIAL GAMEFI</p>
+        <h1 class="hero-title">Launch the meme.<br>Join the <span class="text-lime">Cult</span>.<br>Own the leaderboard.</h1>
+        <p class="hero-sub">Woodlabs-xyz is where ETH meme launches, community forums and PvP Cult warfare collide. No corporate polish — just the underground, on-chain.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary lg" data-nav="explore">Explore Launchpad</button>
+          <button class="btn btn-ghost-gold lg" data-nav="cult">Enter the Cult</button>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+    </section>
+
+    <!-- ticker -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Trending launches</h2>
+        <button class="link-btn" data-nav="explore">View all launches →</button>
+      </div>
+      <div class="card-feed" id="trendingLaunches"><div class="skeleton-row"></div></div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="section-head">
+        <h2>Live Cult battles</h2>
+        <button class="link-btn" data-nav="cult">Enter the Cult →</button>
+      </div>
+      <div class="battle-scroller" id="homeBattles"><div class="skeleton-row"></div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Community discussions</h2>
+        <button class="link-btn" data-nav="forum">Open forum →</button>
+      </div>
+      <div class="post-list" id="homeForum"><div class="skeleton-row"></div></div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="section-head">
+        <h2>Leaderboard preview</h2>
+        <button class="link-btn" data-nav="leaderboard">Full leaderboard →</button>
+      </div>
+      <div class="lb-preview" id="homeLeaderboard"><div class="skeleton-row"></div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Featured creators</h2>
+      </div>
+      <div class="creator-row" id="featuredCreators"><div class="skeleton-row"></div></div>
+    </section>
+
+    <section class="cta-band">
+      <div>
+        <h2>Built by the community, for the community.</h2>
+        <p>No VC allocation games. No hidden unlocks. Just meme launches, Cult loyalty, and receipts on-chain.</p>
+      </div>
+      <button class="btn btn-primary lg" data-nav="forum">Join the conversation</button>
+    </section>
+  </section>
+
+  <!-- ---------- EXPLORE / LAUNCHPAD ---------- -->
+  <section class="view" data-view="explore" id="explore" hidden>
+    <div class="view-head">
+      <h1>Launchpad</h1>
+      <p class="view-sub">Discover, ape early, or launch your own ETH meme token.</p>
+      <button class="btn btn-primary" id="launchTokenBtn">+ Launch Token</button>
+      <p class="fee-note">💸 <b>2% platform fee</b> on launches and trades — shown before you confirm, always.</p>
+    </div>
+
+    <div class="filter-bar" id="launchFilters">
+      <button class="chip is-active" data-filter="featured">Featured</button>
+      <button class="chip" data-filter="trending">Trending</button>
+      <button class="chip" data-filter="new">New</button>
+      <button class="chip" data-filter="ending">Ending soon</button>
+      <button class="chip" data-filter="recent">Recently launched</button>
+    </div>
+
+    <div class="token-grid" id="tokenGrid"><div class="skeleton-row"></div></div>
+  </section>
+
+  <!-- ---------- LEADERBOARD ---------- -->
+  <section class="view" data-view="leaderboard" id="leaderboard" hidden>
+    <div class="view-head">
+      <h1>Leaderboard</h1>
+      <p class="view-sub">Ranked by XP, reputation, PvP wins and community contribution.</p>
+    </div>
+
+    <div class="filter-bar" id="lbFilters">
+      <button class="chip is-active" data-filter="xp">XP</button>
+      <button class="chip" data-filter="reputation">Reputation</button>
+      <button class="chip" data-filter="wins">PvP wins</button>
+      <button class="chip" data-filter="cult">Cult score</button>
+      <button class="chip" data-filter="contribution">Contribution</button>
+    </div>
+
+    <div class="top3" id="top3"></div>
+
+    <div class="lb-table-wrap">
+      <table class="lb-table" id="lbTable">
+        <thead>
+          <tr><th>Rank</th><th>Player</th><th>Level</th><th>XP</th><th>Wins</th><th>Reputation</th><th>Rewards</th></tr>
+        </thead>
+        <tbody id="lbTableBody"></tbody>
+      </table>
+      <div class="lb-cards" id="lbCards"></div>
+    </div>
+  </section>
+
+  <!-- ---------- CULT / PVP ---------- -->
+  <section class="view" data-view="cult" id="cult" hidden>
+    <div class="view-head cult-head">
+      <p class="eyebrow eyebrow-lime">PVP · SEASON 4</p>
+      <h1>The Cult</h1>
+      <p class="view-sub">Recruit. Raid. Ascend. Compete for seasonal rewards and eternal bragging rights.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="joinCultBtn">Join a Cult</button>
+        <button class="btn btn-ghost-gold" id="createCultBtn">Create a Cult</button>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><h2>Active battles</h2></div>
+      <div class="battle-scroller" id="activeBattles"><div class="skeleton-row"></div></div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="section-head"><h2>Upcoming battles</h2></div>
+      <div class="battle-scroller" id="upcomingBattles"><div class="skeleton-row"></div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Cult leaderboard</h2></div>
+      <div class="cult-lb" id="cultLeaderboard"><div class="skeleton-row"></div></div>
+    </section>
+  </section>
+
+  <!-- ---------- FORUM ---------- -->
+  <section class="view" data-view="forum" id="forum" hidden>
+    <div class="view-head">
+      <h1>Forum</h1>
+      <p class="view-sub">Meme posts, project discussion, and Cult chatter — unfiltered.</p>
+    </div>
+
+    <div class="chip-row scroll-x" id="forumCategories">
+      <button class="chip is-active" data-cat="all">All</button>
+      <button class="chip" data-cat="trending">Trending</button>
+      <button class="chip" data-cat="new">New</button>
+      <button class="chip" data-cat="meme">Memes</button>
+      <button class="chip" data-cat="project">Projects</button>
+      <button class="chip" data-cat="cult">Cult</button>
+    </div>
+
+    <div class="forum-layout">
+      <div class="post-list wide" id="forumPosts"><div class="skeleton-row"></div></div>
+      <aside class="forum-sidebar" id="forumSidebar">
+        <div class="side-card">
+          <h3>Token communities</h3>
+          <ul id="sideCommunities"></ul>
+        </div>
+        <div class="side-card">
+          <h3>Forum rules</h3>
+          <ol class="rules-list">
+            <li>No shilling without disclosure.</li>
+            <li>Mark rugs with receipts, not vibes.</li>
+            <li>Cult beef stays in Cult threads.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ---------- PROFILE ---------- -->
+  <section class="view" data-view="profile" id="profile" hidden>
+    <div class="profile-header">
+      <div class="profile-cover" aria-hidden="true"></div>
+      <div class="profile-id">
+        <img class="profile-avatar" src="https://api.dicebear.com/7.x/shapes/svg?seed=woodlabs-you&backgroundColor=0a0a0c" alt="" />
+        <div>
+          <h1 id="profileName">glitchwolf.eth</h1>
+          <p class="profile-bio" id="profileBio">Meme farmer, part-time Cult raider. Long lime, short vibes.</p>
+          <div class="profile-socials" id="profileSocials"></div>
+        </div>
+        <button class="btn btn-ghost-gold profile-edit">Edit profile</button>
+      </div>
+    </div>
+
+    <div class="profile-stats" id="profileStats"></div>
+
+    <div class="profile-grid">
+      <section class="side-card">
+        <h3>PvP record</h3>
+        <div id="profilePvp"></div>
+      </section>
+      <section class="side-card">
+        <h3>Achievements</h3>
+        <div class="badge-grid" id="profileBadges"></div>
+      </section>
+      <section class="side-card">
+        <h3>Token launches</h3>
+        <div id="profileLaunches"></div>
+      </section>
+      <section class="side-card wide">
+        <h3>Forum activity</h3>
+        <div id="profileForumActivity"></div>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ MOBILE BOTTOM NAV ============ -->
+<nav class="bottom-nav" aria-label="Primary mobile">
+  <button data-nav="home" class="is-active">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+    <span>Home</span>
+  </button>
+  <button data-nav="explore">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+    <span>Launch</span>
+  </button>
+  <button data-nav="cult" class="bottom-nav-cult">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2 3-1 4-1 7a3 3 0 003 3c2 0 3-2 3-2s2 3 0 6a7 7 0 01-13 0c0-4 3-5 3-9 0-2 1-3 1-5 1 0 3 0 4 0z"/></svg>
+    <span>Cult</span>
+  </button>
+  <button data-nav="forum">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <span>Forum</span>
+  </button>
+  <button data-nav="profile">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+    <span>Profile</span>
+  </button>
+</nav>
+
+<!-- ============ AUTH MODAL / SHEET ============ -->
+<div class="sheet-backdrop" id="authBackdrop" hidden></div>
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+  <div class="sheet-handle mobile-only"></div>
+  <button class="sheet-close auth-close" id="authCloseBtn" aria-label="Close">✕</button>
+  <span class="brand-mark auth-mark">W</span>
+  <h2 id="authTitle">Enter Woodlabs-xyz</h2>
+  <p class="auth-sub">Connect a wallet or continue with Google. No seed phrase leaves your device.</p>
+  <div class="auth-options">
+    <button class="auth-option" data-provider="google">
+      <span class="auth-icon auth-icon-google">G</span>
+      Continue with Google
+    </button>
+    <button class="auth-option" data-provider="phantom">
+      <span class="auth-icon auth-icon-phantom">👻</span>
+      Connect Phantom
+    </button>
+    <button class="auth-option" data-provider="metamask">
+      <span class="auth-icon auth-icon-metamask">🦊</span>
+      Connect MetaMask
+    </button>
+  </div>
+  <p class="auth-fine">By continuing you agree this is a demo UI. No real wallet connection is made.</p>
+</div>
+
+<!-- ============ TOKEN DETAIL / LAUNCH BOTTOM SHEET ============ -->
+<div class="sheet-backdrop" id="detailBackdrop" hidden></div>
+<div class="detail-sheet" id="detailSheet" role="dialog" aria-modal="true" hidden>
+  <div class="sheet-handle mobile-only"></div>
+  <button class="sheet-close" id="detailCloseBtn" aria-label="Close">✕</button>
+  <div id="detailContent"></div>
+</div>
+
+<!-- ============ COMMENTS BOTTOM SHEET (mobile) ============ -->
+<div class="sheet-backdrop" id="commentsBackdrop" hidden></div>
+<div class="detail-sheet" id="commentsSheet" role="dialog" aria-modal="true" hidden>
+  <div class="sheet-handle mobile-only"></div>
+  <button class="sheet-close" id="commentsCloseBtn" aria-label="Close">✕</button>
+  <div id="commentsContent"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
